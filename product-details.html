@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Details | Cozy Crochet</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <header>
+        <nav>
+            <a href="index.html" class="logo">Cozy Crochet</a>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="products.html">Shop</a></li>
+                <li id="auth-link"><a href="login.html">Login</a></li>
+            </ul>
+            <div class="nav-icons">
+                <a href="cart.html" class="cart-icon">
+                    🛒 <span id="cart-count">0</span>
+                </a>
+            </div>
+        </nav>
+    </header>
+
+    <main class="container">
+        <a href="products.html" style="display:inline-block; margin-bottom: 1rem;">&larr; Back to Shop</a>
+        <div id="product-detail" class="product-details-container">
+            <!-- Populated by JS -->
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Cozy Crochet. Threaded with care.</p>
+    </footer>
+
+    <script src="js/utils.js"></script>
+    <script src="js/data.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/cart.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const params = new URLSearchParams(window.location.search);
+            const id = params.get('id');
+            const products = JSON.parse(localStorage.getItem('products') || '[]');
+            const product = products.find(p => p.id == id);
+
+            const container = document.getElementById('product-detail');
+
+            if (!product) {
+                container.innerHTML = '<p>Product not found.</p>';
+                return;
+            }
+
+            let colorOptionsHTML = '';
+            if (product.colors && product.colors.length > 0) {
+                const options = product.colors.map(color => `<option value="${color}">${color}</option>`).join('');
+                colorOptionsHTML = `
+                    <div style="margin-bottom: 1.5rem;">
+                        <label for="color-select" style="font-weight: bold; display: block; margin-bottom: 0.5rem;">Select Color:</label>
+                        <select id="color-select" style="padding: 0.5rem; border-radius: 4px; border: 1px solid #ccc; width: 100%; max-width: 250px;">
+                            ${options}
+                        </select>
+                    </div>
+                `;
+            }
+
+            container.innerHTML = `
+                <div class="detail-image">
+                    <img src="${product.image}" alt="${product.name}">
+                </div>
+                <div class="detail-info">
+                    <h1 style="font-size: 2rem; margin-bottom: 1rem;">${product.name}</h1>
+                    <span class="product-price" style="font-size: 1.5rem; margin-bottom: 1.5rem;">${Utils.formatCurrency(product.price)}</span>
+                    <p style="margin-bottom: 2rem; color: #555;">${product.description}</p>
+                    <p style="margin-bottom: 1rem;"><strong>Category:</strong> ${product.category}</p>
+                    ${colorOptionsHTML}
+                    
+                    <button onclick="addToCartHandler(${product.id}, '${product.name.replace(/'/g, "\\'")}', ${product.price}, '${product.image}')" class="btn" style="padding: 1rem 3rem;">Add to Cart</button>
+                </div>
+            `;
+        });
+
+        function addToCartHandler(id, name, price, image) {
+            const colorSelect = document.getElementById('color-select');
+            const color = colorSelect ? colorSelect.value : null;
+            const item = { id, name, price, image, color };
+            Cart.addItem(item);
+        }
+    </script>
+</body>
+
+</html>

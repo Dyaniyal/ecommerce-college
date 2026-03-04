@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> Admin Dashboard | Cozy Crochet</title>
+    <link rel="stylesheet" href="../css/admin.css">
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+
+<body>
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            Cozy Admin
+        </div>
+        <nav class="sidebar-nav">
+            <a href="#dashboard" class="nav-item active">
+                <i class="fas fa-home"></i> &nbsp; Dashboard
+            </a>
+            <a href="#orders" class="nav-item">
+                <i class="fas fa-shopping-bag"></i> &nbsp; Orders
+            </a>
+            <a href="#users" class="nav-item">
+                <i class="fas fa-users"></i> &nbsp; Users
+            </a>
+            <a href="#messages" class="nav-item">
+                <i class="fas fa-envelope"></i> &nbsp; Messages
+            </a>
+        </nav>
+        <button onclick="window.logoutAdmin()" class="logout-btn">
+            <i class="fas fa-sign-out-alt"></i> Logout
+        </button>
+    </aside>
+
+    <main class="main-content">
+        <!-- Dashboard Overview -->
+        <section id="dashboard" class="section active">
+            <div class="header">
+                <h1>Dashboard Overview</h1>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-value" id="stat-orders">0</div>
+                    <div class="stat-label">Total Orders</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="stat-revenue">$0.00</div>
+                    <div class="stat-label">Total Revenue</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="stat-users">0</div>
+                    <div class="stat-label">Registered Users</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="stat-messages">0</div>
+                    <div class="stat-label">New Messages</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Orders Management -->
+        <section id="orders" class="section">
+            <div class="header">
+                <h1>Orders Management</h1>
+            </div>
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Order ID</th>
+                        <th>Date</th>
+                        <th>Customer</th>
+                        <th>Total</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="orders-table-body">
+                    <!-- Populated by JS -->
+                </tbody>
+            </table>
+        </section>
+
+        <!-- Users Management -->
+        <section id="users" class="section">
+            <div class="header">
+                <h1>Users</h1>
+            </div>
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Role</th>
+                        <th>ID</th>
+                    </tr>
+                </thead>
+                <tbody id="users-table-body">
+                    <!-- Populated by JS -->
+                </tbody>
+            </table>
+        </section>
+
+        <!-- Messages -->
+        <section id="messages" class="section">
+            <div class="header">
+                <h1>Messages</h1>
+            </div>
+            <div id="messages-list">
+                <!-- Populated by JS -->
+            </div>
+        </section>
+    </main>
+
+<script>
+
+    const API_URL = 'http://localhost:3000/api';
+
+    window.logoutAdmin = async () => {
+        await fetch(`${API_URL}/auth/logout`, { method: 'POST', credentials: 'include' });
+        window.location.href = '../index.html';
+    };
+</script>
+
+    <script src="../js/utils.js"></script>
+    <script src="../js/auth-api.js"></script>
+    <script src="../js/admin-api.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,48 @@
+# Node modules
+node_modules/
+
+# Dependency lockfiles (optional to ignore)
+# package-lock.json
+
+# Environment variables
+.env
+.env.*
+
+# Logs
+npm-debug.log*
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# IDEs and editors
+.vscode/
+.idea/
+
+# Build outputs
+dist/
+build/
+tmp/
+temp/
+
+# Coverage
+coverage/
+
+# Database files
+*.sqlite
+*.sqlite3
+
+# Certificates and keys
+*.pem
+*.key
+*.crt
+
+# Uploaded files and runtime data
+uploads/
+public/uploads/
+
+# Misc
+.sass-cache/
+.cache/

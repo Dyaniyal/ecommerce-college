@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cozy Crochet | Handmade with Love</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <header>
+        <nav>
+            <a href="index.html" class="logo">Cozy Crochet</a>
+            <ul class="nav-links">
+
+
+            </ul>
+
+            <div class="nav-icons">
+                <span id="auth-link"><a href="login.html" class="btn" style="padding: 0.5rem 1rem;">Sign In</a></span>
+                <a href="cart.html" class="cart-icon">
+                    🛒 <span id="cart-count">0</span>
+                </a>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="hero-content">
+                <h1>Handmade Warmth</h1>
+                <p>Unique, handcrafted crochet items for you and your home.</p>
+                <a href="products.html" class="btn" style="margin-top: 2rem;">Shop Collection</a>
+            </div>
+        </section>
+
+        <section class="container">
+            <h2 class="text-center mb-2">Featured Creations</h2>
+            <div id="featured-products" class="products-grid">
+                <!-- Populated by JS -->
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Cozy Crochet. Threaded with care.</p>
+    </footer>
+
+    <script src="js/utils.js"></script>
+    <script src="js/data-api.js"></script>
+    <script src="js/auth-api.js"></script>
+    <script src="js/cart-api.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', async () => {
+            const products = JSON.parse(localStorage.getItem('products') || '[]');
+            const container = document.getElementById('featured-products');
+
+            // Show first 3 products
+            products.slice(0, 3).forEach(product => {
+                const card = document.createElement('div');
+                card.className = 'product-card';
+                card.innerHTML = `
+                    <a href="product-details.html?id=${product.id}">
+                        <img src="${product.image}" alt="${product.name}" class="product-image">
+                    </a>
+                    <div class="product-info">
+                        <h3 class="product-title">${product.name}</h3>
+                        <span class="product-price">${Utils.formatCurrency(product.price)}</span>
+                        <button onclick="Cart.addItem({id: ${product.id}, name: '${product.name}', price: ${product.price}, image: '${product.image}'})" class="btn" style="width:100%">Add to Cart</button>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        });
+    </script>
+</body>
+
+</html>
